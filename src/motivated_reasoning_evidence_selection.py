@@ -467,7 +467,7 @@ def plot_attitude_polarization_results(results: Dict,
                 label=f'Bayesian Update ({bayesian_posterior[1]:.1%})')
     
     ax1.set_xlabel('Conservatism Parameter (λ)', fontsize=20)
-    ax1.set_ylabel('Final Belief in State 0', fontsize=20)
+    ax1.set_ylabel('Final Belief in State 1', fontsize=20)
     # ax1.set_title('Attitude Polarization vs Conservatism\n(Fixed α = 2.0)', fontsize=)
     ax1.legend(fontsize=14)
     ax1.grid(True, alpha=0.3)
@@ -490,7 +490,7 @@ def plot_attitude_polarization_results(results: Dict,
                 label=f'Bayesian Update ({bayesian_posterior[1]:.1%})')
     
     ax2.set_xlabel('Likelihood Weight Parameter (α)', fontsize=20)
-    ax2.set_ylabel('Final Belief in State 0', fontsize=20)
+    ax2.set_ylabel('Final Belief in State 1', fontsize=20)
     # ax2.set_title('Attitude Polarization vs Likelihood Weight\n(Fixed λ = 1.0)', fontsize=14)
     ax2.legend(fontsize=14)
     ax2.grid(True, alpha=0.3)
