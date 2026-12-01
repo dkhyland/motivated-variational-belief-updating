@@ -118,9 +118,13 @@ def plot_combined_landscape(gamma_range: np.ndarray,
     else:
         shifted_matrix = objective_matrix
     
-    im1 = ax1.imshow(shifted_matrix, aspect='auto', origin='lower', cmap='viridis',
-                     extent=[gamma_range[0], gamma_range[-1], lambda_range[0], lambda_range[-1]],
-                     vmin=shifted_matrix.min(), vmax=shifted_matrix.max())
+    # The parameter grids are log-spaced, so draw each cell at its actual
+    # (alpha, lambda) value on log axes. imshow with a linear extent would
+    # spread the cells evenly and mislabel the axes.
+    im1 = ax1.pcolormesh(gamma_range, lambda_range, shifted_matrix, shading='auto',
+                         cmap='viridis', vmin=shifted_matrix.min(), vmax=shifted_matrix.max())
+    ax1.set_xscale('log')
+    ax1.set_yscale('log')
     cbar1 = plt.colorbar(im1, ax=ax1, shrink=0.8)
     cbar1.set_label('Objective Value', fontsize=16)
     
@@ -129,9 +133,10 @@ def plot_combined_landscape(gamma_range: np.ndarray,
     ax1.set_title(f'Objective Landscape: {utility_name}', fontsize=20)
     
     # Plot 2: Belief landscape
-    im2 = ax2.imshow(belief_matrix, aspect='auto', origin='lower', cmap='RdYlBu_r',
-                     extent=[gamma_range[0], gamma_range[-1], lambda_range[0], lambda_range[-1]],
-                     vmin=0, vmax=1)
+    im2 = ax2.pcolormesh(gamma_range, lambda_range, belief_matrix, shading='auto',
+                         cmap='RdYlBu_r', vmin=0, vmax=1)
+    ax2.set_xscale('log')
+    ax2.set_yscale('log')
     cbar2 = plt.colorbar(im2, ax=ax2, shrink=0.8)
     cbar2.set_label('Final Belief in State 0', fontsize=16)
     
